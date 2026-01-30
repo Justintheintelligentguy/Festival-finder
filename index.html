@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ontdek de beste muziekfestivals in Nederland 2025. Filter op genre, locatie, datum en prijs. Lowlands, Pinkpop, ADE en meer!">
+    <meta name="keywords" content="festivals nederland, muziekfestivals, lowlands, pinkpop, amsterdam dance event, festival agenda 2025">
+    <title>FestivalFinder NL - Nederlandse Muziekfestivals 2025</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.5);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(251, 191, 36, 0.8);
+        }
+    </style>
+</head>
+<body class="m-0 p-0">
+    <div id="app"></div>
+
+    <script>
+        // Festival Data
+        const festivalsData = [
+            {
+                id: 1,
+                name: 'Lowlands',
+                date: '2025-08-15',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Biddinghuizen',
+                province: 'Flevoland',
+                venue: 'Walibi Holland',
+                genre: 'Pop',
+                image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=80',
+                price: '€225-275',
+                priceNum: 225,
+                description: 'Drie dagen muziek, kunst en performance in Flevoland',
+                url: 'https://www.lowlands.nl',
+                capacity: 55000
+            },
+            {
+                id: 2,
+                name: 'Pinkpop',
+                date: '2025-06-20',
+                month: 'juni',
+                monthNum: 5,
+                location: 'Landgraaf',
+                province: 'Limburg',
+                venue: 'Megaland',
+                genre: 'Rock',
+                image: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=800&q=80',
+                price: '€95-140',
+                priceNum: 95,
+                description: 'Het oudste festival van Nederland met internationale acts',
+                url: 'https://www.pinkpop.nl',
+                capacity: 60000
+            },
+            {
+                id: 3,
+                name: 'Amsterdam Dance Event',
+                date: '2025-10-16',
+                month: 'oktober',
+                monthNum: 9,
+                location: 'Amsterdam',
+                province: 'Noord-Holland',
+                venue: 'Diverse locaties',
+                genre: 'Dance/EDM',
+                image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80',
+                price: '€85-350',
+                priceNum: 85,
+                description: 'Grootste club festival ter wereld met 2500+ artists',
+                url: 'https://www.amsterdam-dance-event.nl',
+                capacity: 400000
+            },
+            {
+                id: 4,
+                name: 'Down The Rabbit Hole',
+                date: '2025-07-04',
+                month: 'juli',
+                monthNum: 6,
+                location: 'Beuningen',
+                province: 'Gelderland',
+                venue: 'De Groene Heuvels',
+                genre: 'Indie',
+                image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80',
+                price: '€165-195',
+                priceNum: 165,
+                description: 'Intiem boutique festival met indie en alternatieve muziek',
+                url: 'https://www.downtherabbithole.nl',
+                capacity: 25000
+            },
+            {
+                id: 5,
+                name: 'Mysteryland',
+                date: '2025-08-29',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Haarlemmermeer',
+                province: 'Noord-Holland',
+                venue: 'Floriadeterrein',
+                genre: 'Dance/EDM',
+                image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80',
+                price: '€110-145',
+                priceNum: 110,
+                description: 'Het oudste dance festival van Nederland sinds 1993',
+                url: 'https://www.mysteryland.nl',
+                capacity: 60000
+            },
+            {
+                id: 6,
+                name: 'Woo Hah!',
+                date: '2025-07-11',
+                month: 'juli',
+                monthNum: 6,
+                location: 'Tilburg',
+                province: 'Noord-Brabant',
+                venue: 'Beekse Bergen',
+                genre: 'Hip-Hop',
+                image: 'https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=800&q=80',
+                price: '€89-119',
+                priceNum: 89,
+                description: 'Nederlands grootste hip-hop festival met internationale headliners',
+                url: 'https://www.woohah.nl',
+                capacity: 35000
+            },
+            {
+                id: 7,
+                name: 'Best Kept Secret',
+                date: '2025-06-13',
+                month: 'juni',
+                monthNum: 5,
+                location: 'Hilvarenbeek',
+                province: 'Noord-Brabant',
+                venue: 'Beekse Bergen',
+                genre: 'Indie',
+                image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800&q=80',
+                price: '€179-199',
+                priceNum: 179,
+                description: 'Alternatief festival in de natuur met diverse artiesten',
+                url: 'https://www.bestkeptsecret.nl',
+                capacity: 30000
+            },
+            {
+                id: 8,
+                name: 'Awakenings Festival',
+                date: '2025-06-28',
+                month: 'juni',
+                monthNum: 5,
+                location: 'Spaarnwoude',
+                province: 'Noord-Holland',
+                venue: 'Recreatiegebied Spaarnwoude',
+                genre: 'Techno',
+                image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80',
+                price: '€75-89',
+                priceNum: 75,
+                description: 'Premier techno festival met de beste DJ\'s ter wereld',
+                url: 'https://www.awakenings.com',
+                capacity: 80000
+            },
+            {
+                id: 9,
+                name: 'Paaspop',
+                date: '2025-04-19',
+                month: 'april',
+                monthNum: 3,
+                location: 'Schijndel',
+                province: 'Noord-Brabant',
+                venue: 'Paaspop terrein',
+                genre: 'Pop',
+                image: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&q=80',
+                price: '€55-75',
+                priceNum: 55,
+                description: 'Gratis toegankelijk popmuziek festival tijdens Pasen',
+                url: 'https://www.paaspop.nl',
+                capacity: 50000
+            },
+            {
+                id: 10,
+                name: 'Solar Weekend',
+                date: '2025-08-02',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Roermond',
+                province: 'Limburg',
+                venue: 'Maasplassen',
+                genre: 'House',
+                image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=800&q=80',
+                price: '€125-145',
+                priceNum: 125,
+                description: 'House muziek festival aan het water',
+                url: 'https://www.solarweekend.nl',
+                capacity: 40000
+            },
+            {
+                id: 11,
+                name: 'Dekmantel Festival',
+                date: '2025-08-08',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Amsterdam',
+                province: 'Noord-Holland',
+                venue: 'Amsterdamse Bos',
+                genre: 'Techno',
+                image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=80',
+                price: '€89-110',
+                priceNum: 89,
+                description: 'Cutting-edge electronic music in het Amsterdamse Bos',
+                url: 'https://www.dekmantel.com',
+                capacity: 20000
+            },
+            {
+                id: 12,
+                name: 'Zwarte Cross',
+                date: '2025-07-17',
+                month: 'juli',
+                monthNum: 6,
+                location: 'Lichtenvoorde',
+                province: 'Gelderland',
+                venue: 'Festivalterrein',
+                genre: 'Rock',
+                image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=80',
+                price: '€135-155',
+                priceNum: 135,
+                description: 'Grootste festival van Nederland met motorcross en muziek',
+                url: 'https://www.zwartecross.nl',
+                capacity: 220000
+            },
+            {
+                id: 13,
+                name: 'Into The Great Wide Open',
+                date: '2025-09-05',
+                month: 'september',
+                monthNum: 8,
+                location: 'Vlieland',
+                province: 'Friesland',
+                venue: 'Hele eiland',
+                genre: 'Indie',
+                image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=80',
+                price: '€145-175',
+                priceNum: 145,
+                description: 'Uniek festival op het Waddeneiland Vlieland',
+                url: 'https://www.intothegreatwideopenfestival.nl',
+                capacity: 10000
+            },
+            {
+                id: 14,
+                name: 'North Sea Jazz',
+                date: '2025-07-11',
+                month: 'juli',
+                monthNum: 6,
+                location: 'Rotterdam',
+                province: 'Zuid-Holland',
+                venue: 'Ahoy Rotterdam',
+                genre: 'Jazz',
+                image: 'https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=800&q=80',
+                price: '€95-135',
+                priceNum: 95,
+                description: 'Grootste indoor jazz festival ter wereld',
+                url: 'https://www.northseajazz.com',
+                capacity: 70000
+            },
+            {
+                id: 15,
+                name: 'Defqon.1',
+                date: '2025-06-27',
+                month: 'juni',
+                monthNum: 5,
+                location: 'Biddinghuizen',
+                province: 'Flevoland',
+                venue: 'Walibi Holland',
+                genre: 'Dance/EDM',
+                image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80',
+                price: '€105-125',
+                priceNum: 105,
+                description: 'Grootste hardstyle festival ter wereld',
+                url: 'https://www.defqon1.nl',
+                capacity: 65000
+            },
+            {
+                id: 16,
+                name: 'Metropolis Festival',
+                date: '2025-06-21',
+                month: 'juni',
+                monthNum: 5,
+                location: 'Rotterdam',
+                province: 'Zuid-Holland',
+                venue: 'Stadspark',
+                genre: 'Metal',
+                image: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=800&q=80',
+                price: '€49-69',
+                priceNum: 49,
+                description: 'Gratis metal festival in Rotterdam',
+                url: 'https://www.metropolisfestival.nl',
+                capacity: 25000
+            },
+            {
+                id: 17,
+                name: 'Loveland Festival',
+                date: '2025-08-09',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Spaarnwoude',
+                province: 'Noord-Holland',
+                venue: 'Recreatiegebied',
+                genre: 'House',
+                image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80',
+                price: '€65-79',
+                priceNum: 65,
+                description: 'House music festival met internationale DJ\'s',
+                url: 'https://www.loveland.nl',
+                capacity: 35000
+            },
+            {
+                id: 18,
+                name: 'Pukkelpop',
+                date: '2025-08-21',
+                month: 'augustus',
+                monthNum: 7,
+                location: 'Hasselt',
+                province: 'Limburg',
+                venue: 'Kiewit',
+                genre: 'Pop',
+                image: 'https://images.unsplash.com/photo-1506157786151-b8491531f063?w=800&q=80',
+                price: '€85-110',
+                priceNum: 85,
+                description: 'Belgisch festival maar populair bij Nederlanders',
+                url: 'https://www.pukkelpop.be',
+                capacity: 66000
+            }
+        ];
+
+        // Application State
+        let state = {
+            festivals: festivalsData,
+            filteredFestivals: festivalsData,
+            favorites: JSON.parse(localStorage.getItem('festivalFavorites') || '[]'),
+            viewMode: 'grid',
+            showMap: false,
+            showFilters: false,
+            searchQuery: '',
+            filters: {
+                month: '',
+                genre: '',
+                province: '',
+                priceRange: ''
+            }
+        };
+
+        const provinces = ['Alle provincies', 'Noord-Holland', 'Zuid-Holland', 'Utrecht', 'Gelderland', 'Noord-Brabant', 
+                          'Limburg', 'Zeeland', 'Friesland', 'Groningen', 'Drenthe', 'Overijssel', 'Flevoland'];
+        
+        const genres = ['Alle genres', 'Pop', 'Rock', 'Dance/EDM', 'Hip-Hop', 'Metal', 'Indie', 'Jazz', 'Techno', 'House'];
+        
+        const months = ['Alle maanden', 'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 
+                        'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
+
+        // Filter festivals based on current state
+        function filterFestivals() {
+            let result = [...state.festivals];
+
+            if (state.searchQuery) {
+                const query = state.searchQuery.toLowerCase();
+                result = result.filter(f => 
+                    f.name.toLowerCase().includes(query) ||
+                    f.location.toLowerCase().includes(query) ||
+                    f.genre.toLowerCase().includes(query)
+                );
+            }
+
+            if (state.filters.month && state.filters.month !== 'Alle maanden') {
+                result = result.filter(f => f.month === state.filters.month.toLowerCase());
+            }
+
+            if (state.filters.genre && state.filters.genre !== 'Alle genres') {
+                result = result.filter(f => f.genre.toLowerCase().includes(state.filters.genre.toLowerCase()));
+            }
+
+            if (state.filters.province && state.filters.province !== 'Alle provincies') {
+                result = result.filter(f => f.province === state.filters.province);
+            }
+
+            if (state.filters.priceRange) {
+                result = result.filter(f => {
+                    if (state.filters.priceRange === 'budget') return f.priceNum < 100;
+                    if (state.filters.priceRange === 'mid') return f.priceNum >= 100 && f.priceNum < 200;
+                    if (state.filters.priceRange === 'premium') return f.priceNum >= 200;
+                    return true;
+                });
+            }
+
+            state.filteredFestivals = result;
+        }
+
+        // Toggle favorite
+        function toggleFavorite(festivalId) {
+            if (state.favorites.includes(festivalId)) {
+                state.favorites = state.favorites.filter(id => id !== festivalId);
+            } else {
+                state.favorites.push(festivalId);
+            }
+            localStorage.setItem('festivalFavorites', JSON.stringify(state.favorites));
+            render();
+        }
+
+        // Clear all filters
+        function clearFilters() {
+            state.filters = { month: '', genre: '', province: '', priceRange: '' };
+            state.searchQuery = '';
+            filterFestivals();
+            render();
+        }
+
+        // Count active filters
+        function getActiveFilterCount() {
+            return Object.values(state.filters).filter(v => 
+                v && v !== 'Alle maanden' && v !== 'Alle genres' && v !== 'Alle provincies'
+            ).length;
+        }
+
+        // Render the application
+        function render() {
+            const app = document.getElementById('app');
+            const activeFilterCount = getActiveFilterCount();
+            
+            app.innerHTML = `
+                <div class="min-h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700">
+                    <!-- Header -->
+                    <header class="bg-black bg-opacity-20 backdrop-blur-md sticky top-0 z-50 border-b border-white border-opacity-10">
+                        <div class="max-w-7xl mx-auto px-4 py-4">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <i data-lucide="music" class="w-8 h-8 text-yellow-400"></i>
+                                    <h1 class="text-2xl md:text-3xl font-bold text-white">
+                                        Festival<span class="text-yellow-400">Finder</span> NL
+                                    </h1>
+                                </div>
+                                <div class="text-white text-sm bg-white bg-opacity-20 px-3 py-1 rounded-full">
+                                    ${state.filteredFestivals.length} festivals
+                                </div>
+                            </div>
+
+                            <!-- Search and Controls -->
+                            <div class="flex gap-2 flex-wrap">
+                                <div class="flex-1 min-w-[200px] relative">
+                                    <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-300 w-5 h-5"></i>
+                                    <input
+                                        type="text"
+                                        id="searchInput"
+                                        placeholder="Zoek festivals, locaties, genres..."
+                                        value="${state.searchQuery}"
+                                        class="w-full pl-10 pr-4 py-2 rounded-lg bg-white bg-opacity-20 backdrop-blur-sm border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                    />
+                                </div>
+
+                                <button
+                                    onclick="toggleFilters()"
+                                    class="px-4 py-2 rounded-lg bg-white bg-opacity-20 backdrop-blur-sm border border-white border-opacity-30 text-white hover:bg-opacity-30 transition-all flex items-center space-x-2"
+                                >
+                                    <i data-lucide="filter" class="w-5 h-5"></i>
+                                    <span>Filters</span>
+                                    ${activeFilterCount > 0 ? `
+                                        <span class="bg-yellow-400 text-black rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
+                                            ${activeFilterCount}
+                                        </span>
+                                    ` : ''}
+                                </button>
+
+                                <div class="flex gap-2">
+                                    <button
+                                        onclick="setViewMode('grid')"
+                                        class="p-2 rounded-lg border border-white border-opacity-30 transition-all ${
+                                            state.viewMode === 'grid' ? 'bg-yellow-400 text-black' : 'bg-white bg-opacity-20 text-white hover:bg-opacity-30'
+                                        }"
+                                    >
+                                        <i data-lucide="grid-3x3" class="w-5 h-5"></i>
+                                    </button>
+                                    <button
+                                        onclick="setViewMode('list')"
+                                        class="p-2 rounded-lg border border-white border-opacity-30 transition-all ${
+                                            state.viewMode === 'list' ? 'bg-yellow-400 text-black' : 'bg-white bg-opacity-20 text-white hover:bg-opacity-30'
+                                        }"
+                                    >
+                                        <i data-lucide="list" class="w-5 h-5"></i>
+                                    </button>
+                                    <button
+                                        onclick="toggleMap()"
+                                        class="p-2 rounded-lg border border-white border-opacity-30 transition-all ${
+                                            state.showMap ? 'bg-yellow-400 text-black' : 'bg-white bg-opacity-20 text-white hover:bg-opacity-30'
+                                        }"
+                                    >
+                                        <i data-lucide="map" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Filters Panel -->
+                            ${state.showFilters ? `
+                                <div class="mt-4 p-4 rounded-lg bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20">
+                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                        <div>
+                                            <label class="block text-white text-sm font-semibold mb-2">Maand</label>
+                                            <select
+                                                id="monthFilter"
+                                                onchange="updateFilter('month', this.value)"
+                                                class="w-full px-3 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            >
+                                                ${months.map(m => `<option value="${m}" ${state.filters.month === m ? 'selected' : ''} class="bg-gray-800">${m}</option>`).join('')}
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-white text-sm font-semibold mb-2">Genre</label>
+                                            <select
+                                                id="genreFilter"
+                                                onchange="updateFilter('genre', this.value)"
+                                                class="w-full px-3 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            >
+                                                ${genres.map(g => `<option value="${g}" ${state.filters.genre === g ? 'selected' : ''} class="bg-gray-800">${g}</option>`).join('')}
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-white text-sm font-semibold mb-2">Provincie</label>
+                                            <select
+                                                id="provinceFilter"
+                                                onchange="updateFilter('province', this.value)"
+                                                class="w-full px-3 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            >
+                                                ${provinces.map(p => `<option value="${p}" ${state.filters.province === p ? 'selected' : ''} class="bg-gray-800">${p}</option>`).join('')}
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-white text-sm font-semibold mb-2">Prijs</label>
+                                            <select
+                                                id="priceFilter"
+                                                onchange="updateFilter('priceRange', this.value)"
+                                                class="w-full px-3 py-2 rounded-lg bg-white bg-opacity-20 border border-white border-opacity-30 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                                            >
+                                                <option value="" ${state.filters.priceRange === '' ? 'selected' : ''} class="bg-gray-800">Alle prijzen</option>
+                                                <option value="budget" ${state.filters.priceRange === 'budget' ? 'selected' : ''} class="bg-gray-800">Budget (&lt; €100)</option>
+                                                <option value="mid" ${state.filters.priceRange === 'mid' ? 'selected' : ''} class="bg-gray-800">Middel (€100-200)</option>
+                                                <option value="premium" ${state.filters.priceRange === 'premium' ? 'selected' : ''} class="bg-gray-800">Premium (&gt; €200)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    ${activeFilterCount > 0 ? `
+                                        <button
+                                            onclick="clearFilters()"
+                                            class="mt-4 px-4 py-2 rounded-lg bg-red-500 bg-opacity-80 text-white hover:bg-opacity-100 transition-all flex items-center space-x-2"
+                                        >
+                                            <i data-lucide="x" class="w-4 h-4"></i>
+                                            <span>Wis alle filters</span>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </header>
+
+                    <!-- Main Content -->
+                    <main class="max-w-7xl mx-auto px-4 py-8">
+                        ${state.showMap ? renderMapView() : renderFestivalGrid()}
+                    </main>
+
+                    <!-- Footer -->
+                    <footer class="bg-black bg-opacity-30 backdrop-blur-md mt-16 py-8 border-t border-white border-opacity-10">
+                        <div class="max-w-7xl mx-auto px-4 text-center">
+                            <p class="text-white text-sm opacity-80">
+                                © 2025 FestivalFinder NL - Ontdek de beste muziekfestivals in Nederland
+                            </p>
+                            <p class="text-white text-xs opacity-60 mt-2">
+                                ${state.festivals.length} Nederlandse festivals • Alle genres
+                            </p>
+                        </div>
+                    </footer>
+                </div>
+            `;
+
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Add search input listener
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    state.searchQuery = e.target.value;
+                    filterFestivals();
+                    render();
+                });
+            }
+        }
+
+        function renderMapView() {
+            return `
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-6 border border-white border-opacity-20">
+                    <h2 class="text-2xl font-bold text-white mb-4">Festival Kaart Nederland</h2>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-8 min-h-[600px] flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <i data-lucide="map" class="w-16 h-16 mx-auto mb-4 text-yellow-400"></i>
+                            <p class="text-lg font-semibold mb-2">Interactieve Kaart</p>
+                            <p class="text-sm opacity-80 mb-4">
+                                ${state.filteredFestivals.length} festivals op de kaart
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto text-left">
+                                ${state.filteredFestivals.slice(0, 8).map(festival => `
+                                    <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                                        <div class="flex items-start justify-between">
+                                            <div class="flex-1">
+                                                <h3 class="font-semibold text-yellow-400">${festival.name}</h3>
+                                                <p class="text-sm opacity-80">${festival.location}, ${festival.province}</p>
+                                            </div>
+                                            <i data-lucide="map-pin" class="w-5 h-5 text-red-400 flex-shrink-0"></i>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFestivalGrid() {
+            if (state.filteredFestivals.length === 0) {
+                return `
+                    <div class="text-center py-16">
+                        <i data-lucide="music" class="w-16 h-16 mx-auto text-white opacity-50 mb-4"></i>
+                        <p class="text-white text-xl font-semibold">Geen festivals gevonden</p>
+                        <p class="text-white opacity-70 mt-2">Pas je filters aan om meer resultaten te zien</p>
+                        <button
+                            onclick="clearFilters()"
+                            class="mt-4 px-6 py-2 rounded-lg bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition-all"
+                        >
+                            Wis filters
+                        </button>
+                    </div>
+                `;
+            }
+
+            const containerClass = state.viewMode === 'grid' 
+                ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' 
+                : 'space-y-4';
+
+            return `
+                <div class="${containerClass}">
+                    ${state.filteredFestivals.map(festival => `
+                        <div class="group relative overflow-hidden rounded-2xl bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20 hover:bg-opacity-20 transition-all duration-300 hover:scale-105 hover:shadow-2xl ${
+                            state.viewMode === 'list' ? 'flex' : ''
+                        }">
+                            <div class="relative overflow-hidden ${state.viewMode === 'list' ? 'w-48 flex-shrink-0' : 'h-48'}">
+                                <img
+                                    src="${festival.image}"
+                                    alt="${festival.name}"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    loading="lazy"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                                
+                                <button
+                                    onclick="toggleFavorite(${festival.id})"
+                                    class="absolute top-3 right-3 p-2 rounded-full bg-black bg-opacity-50 backdrop-blur-sm hover:bg-opacity-70 transition-all"
+                                >
+                                    <i data-lucide="heart" class="w-5 h-5 ${
+                                        state.favorites.includes(festival.id) ? 'fill-red-500 text-red-500' : 'text-white'
+                                    }"></i>
+                                </button>
+
+                                <div class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-yellow-400 text-black text-xs font-bold">
+                                    ${festival.genre}
+                                </div>
+                            </div>
+
+                            <div class="p-5 flex-1">
+                                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-yellow-400 transition-colors">
+                                    ${festival.name}
+                                </h3>
+
+                                <div class="space-y-2 mb-4">
+                                    <div class="flex items-center text-white text-sm">
+                                        <i data-lucide="calendar" class="w-4 h-4 mr-2 text-yellow-400"></i>
+                                        <span>${new Date(festival.date).toLocaleDateString('nl-NL', { 
+                                            day: 'numeric', 
+                                            month: 'long', 
+                                            year: 'numeric' 
+                                        })}</span>
+                                    </div>
+
+                                    <div class="flex items-center text-white text-sm">
+                                        <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-yellow-400"></i>
+                                        <span>${festival.location}, ${festival.province}</span>
+                                    </div>
+
+                                    <div class="flex items-center text-white text-sm">
+                                        <i data-lucide="euro" class="w-4 h-4 mr-2 text-yellow-400"></i>
+                                        <span>${festival.price}</span>
+                                    </div>
+
+                                    <div class="flex items-center text-white text-sm">
+                                        <i data-lucide="users" class="w-4 h-4 mr-2 text-yellow-400"></i>
+                                        <span>${festival.capacity.toLocaleString('nl-NL')} bezoekers</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-white text-sm opacity-80 mb-4 line-clamp-2">
+                                    ${festival.description}
+                                </p>
+
+                                <a
+                                    href="${festival.url}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-block w-full text-center px-4 py-2 rounded-lg bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-semibold hover:from-yellow-300 hover:to-orange-400 transition-all"
+                                >
+                                    Meer info & Tickets
+                                </a>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Event handlers
+        function toggleFilters() {
+            state.showFilters = !state.showFilters;
+            render();
+        }
+
+        function toggleMap() {
+            state.showMap = !state.showMap;
+            render();
+        }
+
+        function setViewMode(mode) {
+            state.viewMode = mode;
+            render();
+        }
+
+        function updateFilter(filterName, value) {
+            state.filters[filterName] = value;
+            filterFestivals();
+            render();
+        }
+
+        // Initialize app
+        filterFestivals();
+        render();
+    </script>
+</body>
+</html>
